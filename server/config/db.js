@@ -13,10 +13,15 @@ async function connectDB() {
       useUnifiedTopology: true,
     });
     console.log("Connected to MongoDB");
+    return true;
   } catch (error) {
-    console.error("MongoDB connection error:", error);
-    process.exit(1);
+    console.error("MongoDB connection error:", error.message);
+    return false;
   }
+}
+
+export function isDbConnected() {
+  return mongoose.connection.readyState === 1;
 }
 
 export default connectDB;
