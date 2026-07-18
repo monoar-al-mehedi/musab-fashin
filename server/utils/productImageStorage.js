@@ -17,6 +17,10 @@ export function saveProductBase64Image(imageBase64, prefix = "product") {
     throw new Error("Invalid image format. Please upload a valid image file.");
   }
 
+  if (process.env.VERCEL) {
+    return imageBase64;
+  }
+
   ensureUploadsDir();
 
   const mimeType = matches[1];

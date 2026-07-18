@@ -23,11 +23,36 @@ async function adminFetch(url, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(url, { ...options, headers });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 55000);
+
+  let response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error(
+        "Request timed out. Try smaller images (under 1 MB each) and save again.",
+      );
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.error || "Request failed");
+    if (response.status === 413) {
+      throw new Error(
+        "Images are too large for upload. Use smaller photos or fewer gallery images.",
+      );
+    }
+    throw new Error(data.error || `Request failed (${response.status})`);
   }
 
   return data;

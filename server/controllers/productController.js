@@ -45,13 +45,16 @@ function resolveExtraImages({
     }
   });
 
-  const keptImages = (images || []).filter(
-    (imagePath) =>
-      typeof imagePath === "string" &&
-      imagePath.trim() &&
-      currentImages.includes(imagePath) &&
-      !removedImages.includes(imagePath),
-  );
+  const keptImages =
+    images === undefined
+      ? currentImages.filter((imagePath) => !removedImages.includes(imagePath))
+      : images.filter(
+          (imagePath) =>
+            typeof imagePath === "string" &&
+            imagePath.trim() &&
+            currentImages.includes(imagePath) &&
+            !removedImages.includes(imagePath),
+        );
 
   const newlySaved = (imagesBase64 || []).map((base64, index) =>
     saveProductBase64Image(base64, `product-gallery-${Date.now()}-${index}`),
@@ -123,7 +126,9 @@ export async function updateProduct(req, res) {
 
     const resolvedImages = resolveExtraImages({
       imagesBase64: imagesBase64 || [],
-      images: images || [],
+      images: Object.prototype.hasOwnProperty.call(req.body, "images")
+        ? images
+        : undefined,
       removedImages: removedImages || [],
       currentImages: existing.images || [],
     });

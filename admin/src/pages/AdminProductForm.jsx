@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Save, Upload, X } from "lucide-react";
 
 import { adminApi } from "../api/adminApi";
+import { compressImageFile } from "../utils/compressImage";
 
 import { COLOR_OPTIONS, PRODUCT_TYPES, SIZES } from "../constants/shopFilters";
 
@@ -177,19 +178,7 @@ function AdminProductForm() {
 
 
   function readImageFile(file) {
-
-    return new Promise((resolve, reject) => {
-
-      const reader = new FileReader();
-
-      reader.onload = () => resolve(reader.result);
-
-      reader.onerror = () => reject(new Error("Failed to read image file"));
-
-      reader.readAsDataURL(file);
-
-    });
-
+    return compressImageFile(file);
   }
 
 
@@ -330,8 +319,6 @@ function AdminProductForm() {
       price: Number(form.price),
 
       imageBase64: mainImageBase64 || undefined,
-
-      images: existingExtraImages,
 
       imagesBase64: newExtraImages.map((item) => item.base64),
 
@@ -608,6 +595,7 @@ function AdminProductForm() {
             <p className="admin-image-section-note">
 
               Upload extra gallery images if you want more views on the product page.
+              Large photos are compressed automatically for live upload (max about 1 MB each).
 
             </p>
 

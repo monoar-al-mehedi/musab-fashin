@@ -85,6 +85,13 @@ const startupPromise = connectDB()
 
 app.use(async (_req, _res, next) => {
   await startupPromise;
+  if (!isDbConnected()) {
+    await connectDB();
+    if (isDbConnected()) {
+      await seedProductsIfEmpty();
+      await seedAdminIfMissing();
+    }
+  }
   next();
 });
 
