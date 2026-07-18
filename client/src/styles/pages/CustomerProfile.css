@@ -1,0 +1,292 @@
+.customer-profile-page {
+  padding: 3rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.profile-card,
+.account-card,
+.orders-card {
+  background: #ffffff;
+  border: 1px solid #ece8e3;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(56, 39, 23, 0.06);
+  padding: 2rem;
+}
+
+.profile-card {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f6f0e8;
+  margin-bottom: 1.25rem;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.profile-header h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.3rem;
+  color: #1a1a1a;
+}
+
+.profile-header p {
+  margin: 0;
+  color: #5a5a5a;
+  line-height: 1.8;
+}
+
+.profile-meta {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.profile-meta-item {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.profile-meta-item span {
+  color: #8b5e3c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-meta-item p {
+  margin: 0;
+  color: #444;
+}
+
+.profile-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.profile-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.profile-field label,
+.profile-photo-upload label {
+  font-weight: 600;
+  color: #3c3c3c;
+}
+
+.profile-field input,
+.profile-photo-upload input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #e8e4df;
+  background: #fbf7f2;
+  color: #1d1d1d;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-field input:focus,
+.profile-photo-upload input:focus {
+  border-color: #8b5e3c;
+  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.12);
+}
+
+.profile-photo-upload {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.avatar-preview {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f6f0e8;
+}
+
+.success-message,
+.error-message {
+  margin-top: 0.75rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+}
+
+.success-message {
+  background: #eff6ee;
+  color: #276749;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action-button.secondary {
+  background: #f5f0e8;
+  color: #4a3f35;
+}
+
+.account-card h2,
+.orders-card h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  color: #1c1c1c;
+}
+
+.account-details {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.account-detail {
+  background: #fbf7f2;
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.account-detail span {
+  color: #8b5e3c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.account-detail p {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.orders-card {
+  grid-column: 1 / -1;
+}
+
+.order-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.order-item {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.15rem;
+  border-radius: 18px;
+  background: #fdf9f4;
+  border: 1px solid #efe6dc;
+}
+
+.order-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.order-item-header strong {
+  font-size: 1rem;
+  color: #1c1c1c;
+}
+
+.order-item-meta {
+  display: grid;
+  gap: 0.35rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(139, 94, 60, 0.12);
+  color: #8b5e3c;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+}
+
+.account-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.action-button {
+  padding: 0.95rem 1.4rem;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #a0714f 0%, #8b5e3c 100%);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(139, 94, 60, 0.2);
+}
+
+@media (max-width: 1000px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .customer-profile-page {
+    padding: 2rem 1rem;
+  }
+
+  .profile-card,
+  .account-card,
+  .orders-card {
+    padding: 1.75rem;
+  }
+
+  .profile-avatar {
+    width: 88px;
+    height: 88px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "watch": [
+    "index.js",
+    "routes",
+    "controllers",
+    "utils",
+    "constants",
+    "middleware",
+    "models",
+    "config"
+  ],
+  "ext": "js",
+  "ignoreRoot": ["data", "uploads", "node_modules"],
+  "ignore": [
+    "data",
+    "uploads",
+    "node_modules",
+    "**/*.json"
+  ]
+}

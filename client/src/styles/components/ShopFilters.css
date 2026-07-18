@@ -1,0 +1,353 @@
+.shop-filters {
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #ece8e3;
+  position: sticky;
+  top: 88px;
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #ece8e3;
+}
+
+.filters-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.clear-filters-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8b5e3c;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+  background: #faf7f4;
+  color: #735030;
+}
+
+.filter-group {
+  margin-bottom: 1.25rem;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3d3d3d;
+  margin-bottom: 0.5rem;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.65rem 0.75rem 0.65rem 2.5rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1.5px solid #e8e4df;
+  border-radius: 8px;
+  background: #faf9f7;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #8b5e3c;
+  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.1);
+}
+
+.price-range-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8b5e3c;
+  margin-bottom: 0.75rem;
+}
+
+.price-sliders {
+  position: relative;
+  height: 28px;
+  margin-bottom: 0.25rem;
+}
+
+.price-sliders::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform: translateY(-50%);
+  background: #ece8e3;
+  border-radius: 3px;
+}
+
+.price-sliders::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--range-min, 0%);
+  right: calc(100% - var(--range-max, 100%));
+  height: 6px;
+  transform: translateY(-50%);
+  background: #8b5e3c;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.price-slider {
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #8b5e3c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  pointer-events: all;
+  transition: transform 0.2s ease;
+}
+
+.price-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.price-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #8b5e3c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.price-slider-min {
+  z-index: 2;
+}
+
+.price-slider-max {
+  z-index: 3;
+}
+
+.price-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.checkbox-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: #555;
+  cursor: pointer;
+  margin-bottom: 0.4rem;
+  user-select: none;
+}
+
+.checkbox-filter input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-filter .checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  background: #faf9f7;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.checkbox-filter input:checked + .checkbox-custom {
+  background: #8b5e3c;
+  border-color: #8b5e3c;
+}
+
+.checkbox-filter input:checked + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip-filter input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1.5px solid #e8e4df;
+  border-radius: 20px;
+  background: #faf9f7;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chip-filter input:checked + .chip {
+  background: #8b5e3c;
+  border-color: #8b5e3c;
+  color: #ffffff;
+}
+
+.size-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.size-filter input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.size-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1.5px solid #e8e4df;
+  border-radius: 6px;
+  background: #faf9f7;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.size-filter input:checked + .size-chip {
+  background: #8b5e3c;
+  border-color: #8b5e3c;
+  color: #ffffff;
+}
+
+.color-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.color-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: #555;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  user-select: none;
+}
+
+.color-filter input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #e8e4df;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-filter input:checked + .color-swatch {
+  box-shadow: 0 0 0 2px #8b5e3c;
+  transform: scale(1.1);
+}
+
+.color-swatch-light {
+  border-color: #ccc !important;
+}
+
+.color-name {
+  flex: 1;
+}
+
+.color-filter input:checked ~ .color-name {
+  font-weight: 600;
+  color: #8b5e3c;
+}
+
+.color-filters::-webkit-scrollbar {
+  width: 4px;
+}
+
+.color-filters::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}

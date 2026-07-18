@@ -1,0 +1,32 @@
+{
+  "home": {
+    "alt": "Musab Fashion home collection",
+    "image": "",
+    "updatedAt": null
+  },
+  "men": {
+    "alt": "Musab Fashion men's premium collection",
+    "image": "/uploads/banners/men-seed.png",
+    "updatedAt": "2026-07-15T09:21:57.746Z"
+  },
+  "women": {
+    "alt": "Musab Fashion women's abaya and dress collection",
+    "image": "/uploads/banners/women-seed.png",
+    "updatedAt": "2026-07-15T09:21:57.748Z"
+  },
+  "kids": {
+    "alt": "Musab Fashion kids collection",
+    "image": "/uploads/banners/kids-1784109110257.png",
+    "updatedAt": "2026-07-15T09:51:50.253Z"
+  },
+  "footwear": {
+    "alt": "Musab Fashion footwear collection",
+    "image": "/uploads/banners/footwear-1784112905699.png",
+    "updatedAt": "2026-07-15T10:55:05.690Z"
+  },
+  "accessories": {
+    "alt": "Musab Fashion accessories collection",
+    "image": "/uploads/banners/accessories-1784109699371.png",
+    "updatedAt": "2026-07-15T10:01:39.367Z"
+  }
+}

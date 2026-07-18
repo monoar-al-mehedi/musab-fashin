@@ -1,0 +1,146 @@
+.admin-home-slider-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-home-slider-tabs button {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #ddd3c8;
+  background: #fff;
+  color: #4a3b30;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-home-slider-tabs button.active {
+  background: #8b5e3c;
+  border-color: #8b5e3c;
+  color: #fff;
+}
+
+.admin-home-slider-panel {
+  background: #fff;
+  border: 1px solid #e8dfd3;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.admin-home-slider-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #8b5e3c;
+  margin-bottom: 1.25rem;
+}
+
+.admin-home-slider-panel-header h2 {
+  font-size: 1.15rem;
+  color: #1a1410;
+}
+
+.admin-home-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.admin-home-slider-card {
+  border: 1px solid #ece6dc;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fbf8f4;
+}
+
+.admin-home-slider-card h3 {
+  font-size: 1rem;
+  color: #1a1410;
+}
+
+.admin-home-slider-preview {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f1ec;
+  border: 1px solid #ece6dc;
+}
+
+.admin-home-slider-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-home-slider-empty {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #8a7968;
+  font-size: 0.88rem;
+}
+
+.admin-home-slider-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4a3b30;
+}
+
+.admin-home-slider-card input[type="text"],
+.admin-home-slider-card input[type="url"] {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #ddd3c8;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.admin-file-label input[type="file"] {
+  display: none;
+}
+
+.admin-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ddd3c8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5c4a3a;
+  cursor: pointer;
+}
+
+.admin-home-slider-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.admin-btn.danger {
+  color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .admin-home-slider-grid {
+    grid-template-columns: 1fr;
+  }
+}

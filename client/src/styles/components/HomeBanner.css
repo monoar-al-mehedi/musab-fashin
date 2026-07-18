@@ -1,0 +1,334 @@
+.home-banner {
+  width: calc(100% - 1rem);
+  max-width: 1440px;
+  margin: 0.875rem auto 0;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.banner-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 380px;
+  max-height: 85vh;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1a1a1a;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.banner-content {
+  padding: 2rem 3rem;
+  color: #ffffff;
+  max-width: 520px;
+  animation: bannerTextIn 0.8s ease;
+}
+
+.banner-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5e6d3;
+  margin-bottom: 0.75rem;
+}
+
+.banner-content h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.banner-content p {
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  opacity: 0.9;
+}
+
+.banner-video-section {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  z-index: 5;
+  animation: videoSlideIn 0.6s ease 0.3s both;
+}
+
+.banner-video {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.video-label {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(139, 94, 60, 0.85);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.hotspot-wrap {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+}
+
+.hotspot-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #8b5e3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  animation: hotspotBlink 2s ease-in-out infinite;
+}
+
+.hotspot-btn:hover,
+.hotspot-btn.active {
+  background: #8b5e3c;
+  color: #ffffff;
+  transform: scale(1.15);
+  animation: none;
+  box-shadow: 0 4px 20px rgba(139, 94, 60, 0.5);
+}
+
+@keyframes hotspotBlink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(139, 94, 60, 0.5), 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 8px rgba(139, 94, 60, 0), 0 2px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.hotspot-card {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  animation: cardPopIn 0.25s ease;
+  z-index: 20;
+}
+
+.hotspot-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  background: #f5f5f5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  z-index: 1;
+}
+
+.hotspot-card-close:hover {
+  background: #ece8e3;
+  color: #8b5e3c;
+}
+
+.hotspot-card-image {
+  width: 90px;
+  height: 110px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+.hotspot-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotspot-card-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 1rem;
+}
+
+.hotspot-card-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.hotspot-card-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #8b5e3c;
+  margin-bottom: 0.4rem;
+}
+
+.hotspot-card-details {
+  font-size: 0.78rem;
+  color: #666;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes bannerTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes videoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-banner {
+    width: calc(100% - 0.5rem);
+    margin-top: 0.625rem;
+    border-radius: 16px;
+  }
+
+  .banner-image-wrap {
+    aspect-ratio: 4 / 3;
+    min-height: 320px;
+    max-height: 70vh;
+    border-radius: 16px;
+  }
+
+  .banner-content {
+    padding: 1.5rem;
+  }
+
+  .banner-video-section {
+    width: 160px;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .banner-video {
+    height: 100px;
+  }
+
+  .hotspot-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hotspot-card {
+    width: 260px;
+    flex-direction: column;
+  }
+
+  .hotspot-card-image {
+    width: 100%;
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-video-section {
+    width: 130px;
+  }
+
+  .banner-video {
+    height: 80px;
+  }
+
+  .hotspot-card {
+    width: 220px;
+    left: auto;
+    right: -40px;
+    transform: none;
+  }
+
+  @keyframes cardPopIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "bannerImage": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80",
+  "bannerAlt": "Musab Fashion collection",
+  "video": {
+    "src": "https://videos.pexels.com/women-in-suits-standing-on-grass-under-clear-sky-10548174/.mp4",
+    "poster": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+    "alt": "Model ramp walk"
+  },
+  "hotspots": [
+    {
+      "id": "hotspot-1",
+      "x": 28,
+      "y": 38,
+      "product": {
+        "id": 1,
+        "name": "Silk Evening Gown",
+        "price": 249.99,
+        "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400&q=80",
+        "details": "Elegant floor-length silk gown with a subtle sheen. Perfect for formal events and evening occasions."
+      }
+    },
+    {
+      "id": "hotspot-2",
+      "x": 52,
+      "y": 55,
+      "product": {
+        "id": 2,
+        "name": "Classic Leather Handbag",
+        "price": 189.0,
+        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80",
+        "details": "Premium leather handbag with gold-tone hardware. Spacious interior with multiple compartments."
+      }
+    },
+    {
+      "id": "hotspot-3",
+      "x": 68,
+      "y": 32,
+      "product": {
+        "id": 3,
+        "name": "Designer Sunglasses",
+        "price": 129.5,
+        "image": "https://images.unsplash.com/photo-1572635196233-14bfa7872543?w=400&q=80",
+        "details": "UV-protected lenses with a timeless frame design. Lightweight and comfortable for all-day wear."
+      }
+    }
+  ]
+}
