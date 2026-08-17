@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, Plus, ShoppingBag, AlertCircle } from "lucide-react";
 import { adminApi } from "../api/adminApi";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/AdminDashboard.css";
 
 function AdminDashboard() {
@@ -81,7 +82,7 @@ function AdminDashboard() {
                 <img src={product.image} alt={product.name} />
                 <div>
                   <strong>{product.name}</strong>
-                  <span>${product.price.toFixed(2)} · {product.type}</span>
+                  <span>{formatPrice(product.price)} · {product.type}</span>
                 </div>
                 <span className={`admin-badge ${product.inStock ? "in-stock" : "out-stock"}`}>
                   {product.inStock ? "In Stock" : "Out of Stock"}

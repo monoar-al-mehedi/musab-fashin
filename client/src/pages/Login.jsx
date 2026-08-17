@@ -1,97 +1,119 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { User, Lock, Eye, EyeOff } from "lucide-react";
-import "../styles/pages/Login.css";
+import AuthShell from "../components/AuthShell";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
+  const { user, login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  const from = location.state?.from || "/profile";
+  const fromCheckout = Boolean(location.state?.checkout);
+
+  if (user) {
+    return <Navigate to={from} replace />;
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
+    setSubmitting(true);
+
+    try {
+      await login(email.trim(), password);
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(err.message || "Login failed");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <section className="login-page">
-      <div className="login-card">
-        <div className="login-header">
-          <h1>Welcome Back</h1>
-          <p>Sign in to your Musab Fashion account</p>
+    <AuthShell>
+      <div className="login-header">
+        <h1>Login</h1>
+        <p>
+          {fromCheckout
+            ? "Sign in to complete checkout"
+            : "Sign in to your account"}
+        </p>
+      </div>
+
+      <form className="login-form" onSubmit={handleSubmit}>
+        {error ? <p className="field-error">{error}</p> : null}
+
+        <div className="input-wrapper">
+          <User size={16} className="input-icon" />
+          <input
+            id="email"
+            type="text"
+            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email or username"
+            autoComplete="username"
+            required
+          />
         </div>
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <div className="input-wrapper">
-              <User size={18} className="input-icon" />
-              <input
-                id="username"
-                type="text"
-                name="username"
-                placeholder="Enter your username"
-                autoComplete="username"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <div className="input-wrapper">
-              <Lock size={18} className="input-icon" />
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                required
-              />
-              <button
-                type="button"
-                className="toggle-password"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-
-          <div className="remember-row">
-            <label className="checkbox-label">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-              />
-              <span className="checkbox-custom" />
-              Remember me
-            </label>
-          </div>
-
-          <button type="submit" className="login-btn">
-            Login
+        <div className="input-wrapper">
+          <Lock size={16} className="input-icon" />
+          <input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            name="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
+            autoComplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            className="toggle-password"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
+        </div>
 
-          <div className="login-links">
-            <Link to="/forgot-password" className="login-link">
-              Forgot your password?
-            </Link>
-            <Link to="/forgot-username" className="login-link">
-              Forgot your username?
-            </Link>
-          </div>
+        <div className="login-row">
+          <label className="login-remember">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+            <span className="login-switch" aria-hidden="true" />
+            Remember me
+          </label>
+          <Link to="/forgot-password" className="login-forgot">
+            Forgot password?
+          </Link>
+        </div>
 
-          <p className="signup-prompt">
-            Don&apos;t have an account?{" "}
-            <Link to="/register" className="signup-link">
-              Create one
-            </Link>
-          </p>
-        </form>
-      </div>
-    </section>
+        <button type="submit" className="login-btn" disabled={submitting}>
+          {submitting ? "Signing in..." : "Sign in"}
+        </button>
+
+        <p className="signup-prompt">
+          Don&apos;t have an account?{" "}
+          <Link to="/register" state={location.state}>
+            Sign up
+          </Link>
+        </p>
+      </form>
+    </AuthShell>
   );
 }
 

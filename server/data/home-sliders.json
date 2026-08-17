@@ -18,13 +18,15 @@
       "name": "Waistcoats",
       "description": "Elegant formal waistcoats",
       "path": "/men",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80"
+      "image": "/uploads/home-sliders/menswear-waistcoats-1786869701389.png",
+      "updatedAt": "2026-08-16T08:41:41.380Z"
     },
     "kabli": {
       "name": "Kabli",
       "description": "Classic kabli sets",
       "path": "/men",
-      "image": "https://images.unsplash.com/photo-1618399309161-3a63d222c2e1?w=900&q=80"
+      "image": "/uploads/home-sliders/menswear-kabli-1786877541927.png",
+      "updatedAt": "2026-08-16T10:52:25.354Z"
     }
   },
   "womenswear": {
@@ -39,13 +41,15 @@
       "name": "Tops & Shirts",
       "description": "Stylish tops and shirts for every occasion",
       "path": "/women?sub=tops-and-shirts",
-      "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=900&q=80"
+      "image": "/uploads/home-sliders/womenswear-tops-and-shirts-1786859529954.png",
+      "updatedAt": "2026-08-16T05:52:09.950Z"
     },
     "dress-and-dress-set": {
       "name": "Dress & Dress Set",
       "description": "Beautiful dresses and matching sets",
       "path": "/women?sub=dress-and-dress-set",
-      "image": "https://images.unsplash.com/photo-1595777457583-95e059581581?w=900&q=80"
+      "image": "/uploads/home-sliders/womenswear-dress-and-dress-set-1786858873465.png",
+      "updatedAt": "2026-08-16T05:41:13.463Z"
     },
     "scarf": {
       "name": "Scarf",
@@ -59,25 +63,29 @@
       "name": "Boys",
       "description": "Trendy outfits for boys",
       "path": "/kids?sub=boys",
-      "image": "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=900&q=80"
+      "image": "/uploads/home-sliders/kidswear-boys-1786858915563.png",
+      "updatedAt": "2026-08-16T05:41:55.559Z"
     },
     "girls": {
       "name": "Girls",
       "description": "Cute and comfy girls collection",
       "path": "/kids?sub=girls",
-      "image": "https://images.unsplash.com/photo-1519238263530-9822fac66379?w=900&q=80"
+      "image": "/uploads/home-sliders/kidswear-girls-1786858857255.png",
+      "updatedAt": "2026-08-16T05:40:57.250Z"
     },
     "father-and-son": {
       "name": "Father & Son",
       "description": "Matching father and son sets",
       "path": "/kids?sub=father-and-son-collection",
-      "image": "https://images.unsplash.com/photo-1519457431-44cbb9246929?w=900&q=80"
+      "image": "/uploads/home-sliders/kidswear-father-and-son-1786859244158.png",
+      "updatedAt": "2026-08-16T05:47:24.151Z"
     },
     "mother-and-daughter": {
       "name": "Mother & Daughter",
       "description": "Beautiful mother and daughter pairs",
       "path": "/kids?sub=mother-and-daughter-collection",
-      "image": "https://images.unsplash.com/photo-1515488042361-ee00e9450b6f?w=900&q=80"
+      "image": "/uploads/home-sliders/kidswear-mother-and-daughter-1786858921648.png",
+      "updatedAt": "2026-08-16T05:42:01.642Z"
     }
   },
   "footwear": {
@@ -85,7 +93,8 @@
       "name": "Men",
       "description": "Classic and modern men's footwear",
       "path": "/footwear?sub=men",
-      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=900&q=80"
+      "image": "/uploads/home-sliders/footwear-men-1786859371972.png",
+      "updatedAt": "2026-08-16T05:49:31.967Z"
     },
     "women": {
       "name": "Women",
@@ -98,7 +107,8 @@
       "name": "Girls",
       "description": "Comfortable shoes for girls",
       "path": "/footwear?sub=girls",
-      "image": "https://images.unsplash.com/photo-1515347619252-60b6bfb4cca4?w=900&q=80"
+      "image": "/uploads/home-sliders/footwear-girls-1786859152297.png",
+      "updatedAt": "2026-08-16T05:45:54.709Z"
     }
   },
   "accessories": {
@@ -106,19 +116,22 @@
       "name": "Bags",
       "description": "Handbags, clutches and totes",
       "path": "/accessories?sub=bags",
-      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&q=80"
+      "image": "/uploads/home-sliders/accessories-bags-1786861156068.png",
+      "updatedAt": "2026-08-16T06:19:16.063Z"
     },
     "jewelry": {
       "name": "Jewelry",
       "description": "Necklaces, rings and elegant pieces",
       "path": "/accessories?sub=jewelry",
-      "image": "https://images.unsplash.com/photo-1515562141203-7a88fb7ce338?w=900&q=80"
+      "image": "/uploads/home-sliders/accessories-jewelry-1786859487217.png",
+      "updatedAt": "2026-08-16T05:51:27.213Z"
     },
     "watches": {
       "name": "Watches",
       "description": "Premium watches for every style",
       "path": "/accessories?sub=watches",
-      "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=900&q=80"
+      "image": "/uploads/home-sliders/accessories-watches-1786859950477.png",
+      "updatedAt": "2026-08-16T05:59:10.472Z"
     }
   }
 }

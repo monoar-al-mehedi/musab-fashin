@@ -444,7 +444,7 @@ function AdminProductForm() {
 
           <label>
 
-            Price ($) *
+            Price (BDT) *
 
             <input
 
@@ -558,7 +558,7 @@ function AdminProductForm() {
 
                 type="file"
 
-                accept="image/png,image/jpeg,image/jpg,image/webp"
+                accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,.avif"
 
                 onChange={(e) => handleMainImageChange(e.target.files?.[0])}
 
@@ -595,7 +595,7 @@ function AdminProductForm() {
             <p className="admin-image-section-note">
 
               Upload extra gallery images if you want more views on the product page.
-              Large photos are compressed automatically for live upload (max about 1 MB each).
+              PNG, JPG, WEBP, and AVIF are supported. Large photos are compressed automatically.
 
             </p>
 
@@ -605,7 +605,7 @@ function AdminProductForm() {
 
                 type="file"
 
-                accept="image/png,image/jpeg,image/jpg,image/webp"
+                accept="image/png,image/jpeg,image/jpg,image/webp,image/avif,.avif"
 
                 multiple
 

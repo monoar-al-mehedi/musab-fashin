@@ -26,6 +26,9 @@ export function AdminAuthProvider({ children }) {
 
   async function login(email, password) {
     const { token, user: adminUser } = await adminApi.login(email, password);
+    if (adminUser.role !== "admin") {
+      throw new Error("Admin access required");
+    }
     setAdminToken(token);
     setUser(adminUser);
     return adminUser;

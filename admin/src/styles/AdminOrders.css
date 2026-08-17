@@ -1,0 +1,43 @@
+.admin-orders-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-order-card {
+  background: #fff;
+  border: 1px solid #e8dfd3;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+
+.admin-order-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.admin-order-top p,
+.admin-order-card li,
+.admin-order-meta {
+  color: #6b5b4d;
+  font-size: 0.88rem;
+}
+
+.admin-order-card ul {
+  margin: 0.7rem 0;
+  padding-left: 1.1rem;
+}
+
+.admin-order-top select {
+  border: 1px solid #ddd3c8;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  background: #fff;
+  font: inherit;
+}
+
+.admin-order-meta {
+  display: grid;
+  gap: 0.2rem;
+}

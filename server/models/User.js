@@ -3,7 +3,8 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
-    email: { type: String, required: true, unique: true, lowercase: true },
+    username: { type: String, unique: true, sparse: true, lowercase: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     avatar: { type: String, default: "" },
     password: { type: String, required: true },
     phone: { type: String },
@@ -14,6 +15,9 @@ const userSchema = new mongoose.Schema(
       default: "customer",
     },
     memberSince: { type: Date, default: Date.now },
+    resetCodeHash: { type: String, default: "" },
+    resetCodeExpires: { type: Date },
+    resetCodeSentAt: { type: Date },
   },
   { timestamps: true },
 );

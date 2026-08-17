@@ -8,10 +8,15 @@ import {
   MapPin,
   Ruler,
   Facebook,
-  MessageCircle,
   Share2,
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { formatPrice } from "../utils/formatPrice";
+import {
+  getProductWhatsAppMessage,
+  getWhatsAppLink,
+} from "../constants/contact";
+import WhatsAppIcon from "../components/WhatsAppIcon";
 import "../styles/pages/ProductDetailPage.css";
 function getProductCode(product) {
   const id = String(product.id || product._id || "");
@@ -29,6 +34,7 @@ function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState("");
   const [imageIndex, setImageIndex] = useState(0);
   const [readMore, setReadMore] = useState(false);
+  const [zoomStyle, setZoomStyle] = useState(null);
 
   useEffect(() => {
     setLoading(true);
@@ -60,6 +66,7 @@ function ProductDetailPage() {
 
   useEffect(() => {
     setImageIndex(0);
+    setZoomStyle(null);
   }, [galleryImages.length, id]);
 
   if (loading) {
@@ -88,12 +95,53 @@ function ProductDetailPage() {
   const visibleDetails =
     readMore || !isLongDetails ? details : `${details.slice(0, 180).trim()}...`;
 
+  function goToImage(nextIndex, { syncColor = true } = {}) {
+    setImageIndex(nextIndex);
+    setZoomStyle(null);
+    if (syncColor && product.colors?.[nextIndex]) {
+      setSelectedColor(product.colors[nextIndex]);
+    }
+  }
+
   function prevImage() {
-    setImageIndex((i) => (i === 0 ? galleryImages.length - 1 : i - 1));
+    goToImage(imageIndex === 0 ? galleryImages.length - 1 : imageIndex - 1);
   }
 
   function nextImage() {
-    setImageIndex((i) => (i === galleryImages.length - 1 ? 0 : i + 1));
+    goToImage(imageIndex === galleryImages.length - 1 ? 0 : imageIndex + 1);
+  }
+
+  function selectColor(color, colorIndex) {
+    setSelectedColor(color);
+    if (galleryImages.length) {
+      goToImage(Math.min(colorIndex, galleryImages.length - 1), { syncColor: false });
+    }
+  }
+
+  function getColorThumb(color, colorIndex) {
+    if (!galleryImages.length) return product.image;
+    if (color === selectedColor) {
+      return galleryImages[imageIndex];
+    }
+    return galleryImages[Math.min(colorIndex, galleryImages.length - 1)];
+  }
+
+  function handleImageZoomMove(event) {
+    if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    setZoomStyle({
+      transformOrigin: `${x}% ${y}%`,
+      transform: "scale(1.85)",
+    });
+  }
+
+  function handleImageZoomLeave() {
+    setZoomStyle(null);
   }
 
   function handleAddToCart() {
@@ -121,7 +169,11 @@ function ProductDetailPage() {
 
         <div className="product-detail-layout">
           <section className="product-detail-gallery">
-            <div className="product-detail-gallery-stage">
+            <div
+              className={`product-detail-gallery-stage${zoomStyle ? " is-zooming" : ""}`}
+              onMouseMove={handleImageZoomMove}
+              onMouseLeave={handleImageZoomLeave}
+            >
               <span className="product-detail-badge">Premium</span>
 
               {galleryImages.length > 1 && (
@@ -152,6 +204,7 @@ function ProductDetailPage() {
                 className="product-detail-main-image"
                 width={520}
                 height={659}
+                style={zoomStyle || undefined}
               />
             </div>
 
@@ -166,7 +219,7 @@ function ProductDetailPage() {
                         ? "product-detail-thumb active"
                         : "product-detail-thumb"
                     }
-                    onClick={() => setImageIndex(index)}
+                    onClick={() => goToImage(index)}
                     aria-label={`View image ${index + 1}`}
                     aria-current={index === imageIndex ? "true" : undefined}
                   >
@@ -192,13 +245,13 @@ function ProductDetailPage() {
           <section className="product-detail-info">
             <h1>{product.name}</h1>
             <p className="product-detail-code">Product Code: {productCode}</p>
-            <p className="product-detail-price">${product.price.toFixed(2)}</p>
+            <p className="product-detail-price">{formatPrice(product.price)}</p>
 
             {product.colors?.length > 0 && (
               <div className="product-detail-option">
                 <p className="product-detail-option-label">Color: {selectedColor || "—"}</p>
                 <div className="product-detail-color-list">
-                  {product.colors.map((color) => (
+                  {product.colors.map((color, colorIndex) => (
                     <button
                       key={color}
                       type="button"
@@ -207,10 +260,10 @@ function ProductDetailPage() {
                           ? "product-detail-color-btn active"
                           : "product-detail-color-btn"
                       }
-                      onClick={() => setSelectedColor(color)}
+                      onClick={() => selectColor(color, colorIndex)}
                       aria-label={`Select color ${color}`}
                     >
-                      <img src={product.image} alt={color} />
+                      <img src={getColorThumb(color, colorIndex)} alt={color} />
                     </button>
                   ))}
                 </div>
@@ -255,6 +308,21 @@ function ProductDetailPage() {
                 <ShoppingBag size={18} />
                 {product.inStock ? "Add to bag" : "Out of stock"}
               </button>
+              <a
+                className="product-detail-whatsapp-btn"
+                href={getWhatsAppLink(
+                  getProductWhatsAppMessage(product, {
+                    size: selectedSize,
+                    color: selectedColor,
+                    price: formatPrice(product.price),
+                  }),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={18} />
+                Ask on WhatsApp
+              </a>
               <Link to="/contact" className="product-detail-store-btn">
                 <MapPin size={18} />
                 Find in store
@@ -265,9 +333,20 @@ function ProductDetailPage() {
               <button type="button" aria-label="Share on Facebook">
                 <Facebook size={16} />
               </button>
-              <button type="button" aria-label="Share on Messenger">
-                <MessageCircle size={16} />
-              </button>
+              <a
+                href={getWhatsAppLink(
+                  getProductWhatsAppMessage(product, {
+                    size: selectedSize,
+                    color: selectedColor,
+                    price: formatPrice(product.price),
+                  }),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ask on WhatsApp"
+              >
+                <WhatsAppIcon size={16} />
+              </a>
               <button type="button" aria-label="Share">
                 <Share2 size={16} />
               </button>

@@ -134,6 +134,12 @@
   color: #fff;
 }
 
+.footer-socials a.footer-social-whatsapp:hover {
+  background: #25d366;
+  border-color: #25d366;
+  color: #fff;
+}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -186,5 +192,9 @@
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-contact-item {
+    word-break: break-word;
   }
 }

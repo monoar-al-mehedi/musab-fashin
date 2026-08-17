@@ -8,6 +8,8 @@ import AdminProducts from "./pages/AdminProducts";
 import AdminProductForm from "./pages/AdminProductForm";
 import AdminBanners from "./pages/AdminBanners";
 import AdminHomeSliders from "./pages/AdminHomeSliders";
+import AdminHomeVideo from "./pages/AdminHomeVideo";
+import AdminOrders from "./pages/AdminOrders";
 
 function App() {
   return (
@@ -29,6 +31,8 @@ function App() {
           <Route path="products/:id/edit" element={<AdminProductForm />} />
           <Route path="banners" element={<AdminBanners />} />
           <Route path="home-sliders" element={<AdminHomeSliders />} />
+          <Route path="home-video" element={<AdminHomeVideo />} />
+          <Route path="orders" element={<AdminOrders />} />
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

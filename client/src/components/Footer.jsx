@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Mail, Phone, MapPin } from "lucide-react";
 import { NAV_COLLECTIONS } from "../constants/collections";
+import {
+  CONTACT_ADDRESS,
+  CONTACT_EMAIL,
+  PHONE_DISPLAY,
+  WHATSAPP_NUMBER,
+  getWhatsAppLink,
+} from "../constants/contact";
+import WhatsAppIcon from "./WhatsAppIcon";
 import "../styles/components/Footer.css";
 
 function Footer() {
@@ -45,19 +53,28 @@ function Footer() {
 
           <div className="footer-column footer-contact">
             <h3>Get in Touch</h3>
-            <a href="tel:+1234567890" className="footer-contact-item">
+            <a href={`tel:+${WHATSAPP_NUMBER}`} className="footer-contact-item">
               <Phone size={16} />
-              +1 (234) 567-890
+              {PHONE_DISPLAY}
             </a>
-            <a href="mailto:hello@musabfashion.com" className="footer-contact-item">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="footer-contact-item">
               <Mail size={16} />
-              hello@musabfashion.com
+              {CONTACT_EMAIL}
             </a>
             <p className="footer-contact-item footer-address">
               <MapPin size={16} />
-              123 Fashion Avenue, Style City, CA 90210
+              {CONTACT_ADDRESS}
             </p>
             <div className="footer-socials">
+              <a
+                href={getWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="footer-social-whatsapp"
+              >
+                <WhatsAppIcon size={18} />
+              </a>
               <a
                 href="https://instagram.com"
                 target="_blank"

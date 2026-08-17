@@ -293,26 +293,6 @@
 }
 
 @media (max-width: 1024px) {
-  .nav-links {
-    gap: 0.9rem;
-  }
-
-  .nav-link {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .nav-links {
-    gap: 1.25rem;
-  }
-
-  .nav-link {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 768px) {
   .navbar-container {
     grid-template-columns: 1fr auto;
     padding: 0 1rem 0 0.35rem;

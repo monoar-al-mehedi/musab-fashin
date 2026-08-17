@@ -154,14 +154,21 @@
 
 @media (max-width: 480px) {
   .shop-page {
-    padding: 1.25rem 1rem 2rem;
+    padding: 1.25rem 0.85rem 2rem;
   }
 
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
   .shop-heading {
     font-size: 1.65rem;
+  }
+
+  .shop-products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 }

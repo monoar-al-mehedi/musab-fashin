@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { isCollectionProduct } from "../constants/collections";
+import { fetchProducts } from "../utils/api";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/components/CollectionMegaMenu.css";
 
 function CollectionMegaMenu({ collection, onClose }) {
@@ -9,14 +11,7 @@ function CollectionMegaMenu({ collection, onClose }) {
   const [activeCategory, setActiveCategory] = useState(collection.categories[0].slug);
 
   useEffect(() => {
-    fetch("/api/products")
-      .then((res) => res.json())
-      .then((data) =>
-        data.map((product) => ({
-          ...product,
-          id: product.id || product._id,
-        })),
-      )
+    fetchProducts()
       .then((data) => setProducts(data.filter((p) => isCollectionProduct(p, collection))))
       .catch(() => setProducts([]))
       .finally(() => setLoading(false));
@@ -82,7 +77,7 @@ function CollectionMegaMenu({ collection, onClose }) {
                   </div>
                   <div className="collection-mega-product-info">
                     <strong>{product.name}</strong>
-                    <span>${product.price.toFixed(2)}</span>
+                    <span>{formatPrice(product.price)}</span>
                   </div>
                 </Link>
               ))}

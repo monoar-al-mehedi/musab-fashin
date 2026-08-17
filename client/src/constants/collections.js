@@ -6,10 +6,28 @@ export const COLLECTIONS = {
     productTypes: ["Man", "Men"],
     sidebarTitle: "Men Collection",
     eyebrow: "Men's Fashion",
+    layout: "department",
     categories: [
-      { slug: "polo-t-shirt", label: "Polo T-shirt" },
-      { slug: "premium-panjabi", label: "Premium Panjabi" },
-      { slug: "luxurious-sherwani", label: "Luxurious Sherwani" },
+      { slug: "premium-panjabi", label: "Premium Panjabi", group: "panjabi" },
+      { slug: "luxurious-sherwani", label: "Luxury Sherwani", group: "sherwani" },
+      { slug: "polo-t-shirt", label: "Polo T-shirt", group: "polos" },
+    ],
+    groups: [
+      {
+        slug: "panjabi",
+        label: "Panjabi",
+        children: [{ slug: "premium-panjabi", label: "Premium" }],
+      },
+      {
+        slug: "sherwani",
+        label: "Sherwani",
+        children: [{ slug: "luxurious-sherwani", label: "Luxury" }],
+      },
+      {
+        slug: "polos",
+        label: "T-Shirts And Polos",
+        children: [{ slug: "polo-t-shirt", label: "Premium" }],
+      },
     ],
   },
   women: {

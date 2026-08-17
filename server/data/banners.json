@@ -1,8 +1,8 @@
 {
   "home": {
     "alt": "Musab Fashion home collection",
-    "image": "",
-    "updatedAt": null
+    "image": "/uploads/banners/home-1786941995521.png",
+    "updatedAt": "2026-08-17T04:46:35.515Z"
   },
   "men": {
     "alt": "Musab Fashion men's premium collection",
@@ -16,8 +16,8 @@
   },
   "kids": {
     "alt": "Musab Fashion kids collection",
-    "image": "/uploads/banners/kids-1784109110257.png",
-    "updatedAt": "2026-07-15T09:51:50.253Z"
+    "image": "/uploads/banners/kids-1786875189008.png",
+    "updatedAt": "2026-08-16T10:13:08.997Z"
   },
   "footwear": {
     "alt": "Musab Fashion footwear collection",

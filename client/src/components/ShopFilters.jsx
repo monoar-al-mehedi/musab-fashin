@@ -6,6 +6,7 @@ import {
   MIN_PRICE,
   MAX_PRICE,
 } from "../constants/shopFilters";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/components/ShopFilters.css";
 
 function ShopFilters({ filters, onChange }) {
@@ -71,7 +72,7 @@ function ShopFilters({ filters, onChange }) {
       <div className="filter-group">
         <label className="filter-label">Filter by price</label>
         <p className="price-range-label">
-          ${filters.minPrice} — ${filters.maxPrice}
+          {formatPrice(filters.minPrice)} — {formatPrice(filters.maxPrice)}
         </p>
         <div
           className="price-sliders"
@@ -98,8 +99,8 @@ function ShopFilters({ filters, onChange }) {
           />
         </div>
         <div className="price-bounds">
-          <span>${MIN_PRICE}</span>
-          <span>${MAX_PRICE}</span>
+          <span>{formatPrice(MIN_PRICE)}</span>
+          <span>{formatPrice(MAX_PRICE)}</span>
         </div>
       </div>
 

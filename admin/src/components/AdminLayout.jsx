@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Package, LogOut, Store, Plus, Image, LayoutGrid } from "lucide-react";
+import { LayoutDashboard, Package, LogOut, Store, Plus, Image, LayoutGrid, Film, ClipboardList } from "lucide-react";
 import { useAdminAuth } from "../context/AdminAuthContext";
 import "../styles/AdminLayout.css";
 
@@ -45,6 +45,14 @@ function AdminLayout() {
           <NavLink to="/home-sliders" className="admin-nav-link">
             <LayoutGrid size={18} />
             Home Sliders
+          </NavLink>
+          <NavLink to="/home-video" className="admin-nav-link">
+            <Film size={18} />
+            Home Video
+          </NavLink>
+          <NavLink to="/orders" className="admin-nav-link">
+            <ClipboardList size={18} />
+            Orders
           </NavLink>
         </nav>
 

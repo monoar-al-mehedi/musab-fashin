@@ -15,14 +15,19 @@ function loadSeedProducts() {
   return JSON.parse(raw);
 }
 
-function normalizeProduct(product) {
-  const normalized = product.toObject({ getters: true, versionKey: false });
+function normalizeProduct(product, { includeGallery = true } = {}) {
+  const normalized = product.toObject
+    ? product.toObject({ getters: true, versionKey: false })
+    : { ...product };
   normalized.id = normalized._id;
   delete normalized._id;
+  if (!includeGallery) {
+    delete normalized.images;
+  }
   return normalized;
 }
 
-function resolveProductImage({ imageBase64, currentImage }) {
+async function resolveProductImage({ imageBase64, currentImage }) {
   if (imageBase64) {
     if (currentImage?.startsWith("/uploads/products/")) {
       deleteProductImageFile(currentImage);
@@ -33,7 +38,7 @@ function resolveProductImage({ imageBase64, currentImage }) {
   return currentImage || "";
 }
 
-function resolveExtraImages({
+async function resolveExtraImages({
   imagesBase64 = [],
   images = [],
   removedImages = [],
@@ -56,8 +61,10 @@ function resolveExtraImages({
             !removedImages.includes(imagePath),
         );
 
-  const newlySaved = (imagesBase64 || []).map((base64, index) =>
-    saveProductBase64Image(base64, `product-gallery-${Date.now()}-${index}`),
+  const newlySaved = await Promise.all(
+    (imagesBase64 || []).map((base64, index) =>
+      saveProductBase64Image(base64, `product-gallery-${Date.now()}-${index}`),
+    ),
   );
 
   return [...keptImages, ...newlySaved];
@@ -67,7 +74,9 @@ export async function getProducts(req, res) {
   try {
     const products = await Product.find();
     if (products.length > 0) {
-      return res.json(products.map(normalizeProduct));
+      return res.json(
+        products.map((product) => normalizeProduct(product)),
+      );
     }
     res.json(loadSeedProducts());
   } catch {
@@ -92,14 +101,16 @@ export async function getProductById(req, res) {
 export async function createProduct(req, res) {
   try {
     const { imageBase64, imagesBase64, ...productData } = req.body;
-    const resolvedImage = resolveProductImage({ imageBase64 });
+    const resolvedImage = await resolveProductImage({ imageBase64 });
 
     if (!resolvedImage) {
       return res.status(400).json({ error: "Please upload a main product image" });
     }
 
-    const resolvedImages = (imagesBase64 || []).map((base64, index) =>
-      saveProductBase64Image(base64, `product-gallery-${Date.now()}-${index}`),
+    const resolvedImages = await Promise.all(
+      (imagesBase64 || []).map((base64, index) =>
+        saveProductBase64Image(base64, `product-gallery-${Date.now()}-${index}`),
+      ),
     );
 
     const product = await Product.create({
@@ -119,12 +130,12 @@ export async function updateProduct(req, res) {
     if (!existing) return res.status(404).json({ error: "Product not found" });
 
     const { imageBase64, imagesBase64, images, removedImages, ...productData } = req.body;
-    const resolvedImage = resolveProductImage({
+    const resolvedImage = await resolveProductImage({
       imageBase64,
       currentImage: existing.image,
     });
 
-    const resolvedImages = resolveExtraImages({
+    const resolvedImages = await resolveExtraImages({
       imagesBase64: imagesBase64 || [],
       images: Object.prototype.hasOwnProperty.call(req.body, "images")
         ? images

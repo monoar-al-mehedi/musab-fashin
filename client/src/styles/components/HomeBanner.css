@@ -10,7 +10,7 @@
 .banner-image-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   min-height: 380px;
   max-height: 85vh;
   overflow: hidden;
@@ -22,12 +22,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 48%;
   display: block;
 }
 
 .banner-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     105deg,
     rgba(0, 0, 0, 0.55) 0%,
@@ -71,43 +73,35 @@
 
 .banner-video-section {
   position: absolute;
-  bottom: 1.5rem;
+  bottom: 7.25rem;
   right: 1.5rem;
-  width: 220px;
+  width: 240px;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border: 2px solid rgba(255, 255, 255, 0.25);
+  border: none;
   z-index: 5;
+  background: #111;
   animation: videoSlideIn 0.6s ease 0.3s both;
 }
 
 .banner-video {
   width: 100%;
-  height: 140px;
+  height: 135px;
   object-fit: cover;
+  object-position: center;
   display: block;
   background: #000;
-}
-
-.video-label {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ffffff;
-  background: rgba(139, 94, 60, 0.85);
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
 }
 
 .hotspot-wrap {
   position: absolute;
   z-index: 10;
   transform: translate(-50%, -50%);
+}
+
+.hotspot-wrap.is-open {
+  z-index: 30;
 }
 
 .hotspot-btn {
@@ -147,18 +141,35 @@
 
 .hotspot-card {
   position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 300px;
+  top: 50%;
+  width: 280px;
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
   display: flex;
   gap: 0.85rem;
   padding: 0.85rem;
-  animation: cardPopIn 0.25s ease;
+  animation: cardPopIn 0.22s ease;
   z-index: 20;
+  pointer-events: auto;
+}
+
+.hotspot-wrap--left .hotspot-card {
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+
+.hotspot-wrap--right .hotspot-card {
+  right: calc(100% + 10px);
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.hotspot-wrap--up.hotspot-wrap--left .hotspot-card,
+.hotspot-wrap--up.hotspot-wrap--right .hotspot-card {
+  top: auto;
+  bottom: 0;
+  transform: none;
 }
 
 .hotspot-card-close {
@@ -191,10 +202,15 @@
   background: #f5f0eb;
 }
 
-.hotspot-card-image img {
+.hotspot-card-image img,
+.hotspot-card-image-fallback {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.hotspot-card-image-fallback {
+  background: #ece6dc;
 }
 
 .hotspot-card-info {
@@ -228,6 +244,20 @@
   overflow: hidden;
 }
 
+.hotspot-card-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b5e3c;
+}
+
+.hotspot-card-link:hover {
+  text-decoration: underline;
+}
+
 @keyframes bannerTextIn {
   from {
     opacity: 0;
@@ -253,11 +283,32 @@
 @keyframes cardPopIn {
   from {
     opacity: 0;
-    transform: translateX(-50%) scale(0.92);
+    transform: translateY(-50%) scale(0.94);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) scale(1);
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner-image-wrap {
+    aspect-ratio: 16 / 9;
+    min-height: 340px;
+  }
+
+  .banner-content {
+    padding: 1.75rem 2rem;
+    max-width: 440px;
+  }
+
+  .banner-video-section {
+    width: 200px;
+    bottom: 6.25rem;
+  }
+
+  .banner-video {
+    height: 112px;
   }
 }
 
@@ -270,23 +321,28 @@
 
   .banner-image-wrap {
     aspect-ratio: 4 / 3;
-    min-height: 320px;
+    min-height: 280px;
     max-height: 70vh;
     border-radius: 16px;
   }
 
   .banner-content {
-    padding: 1.5rem;
+    padding: 1.25rem 1.15rem;
+    max-width: 100%;
+  }
+
+  .banner-content h1 {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
   }
 
   .banner-video-section {
-    width: 160px;
-    bottom: 1rem;
-    right: 1rem;
+    width: 150px;
+    bottom: 5.5rem;
+    right: 0.75rem;
   }
 
   .banner-video {
-    height: 100px;
+    height: 84px;
   }
 
   .hotspot-btn {
@@ -295,40 +351,17 @@
   }
 
   .hotspot-card {
-    width: 260px;
-    flex-direction: column;
-  }
-
-  .hotspot-card-image {
-    width: 100%;
-    height: 120px;
+    width: min(240px, calc(100vw - 2.5rem));
   }
 }
 
 @media (max-width: 480px) {
-  .banner-video-section {
-    width: 130px;
-  }
-
-  .banner-video {
-    height: 80px;
+  .banner-image-wrap {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
   }
 
   .hotspot-card {
-    width: 220px;
-    left: auto;
-    right: -40px;
-    transform: none;
-  }
-
-  @keyframes cardPopIn {
-    from {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+    width: min(210px, calc(100vw - 1.5rem));
   }
 }

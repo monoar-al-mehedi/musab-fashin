@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { X, ShoppingBag, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/components/CartSidebar.css";
 
 function CartSidebar() {
@@ -14,11 +16,23 @@ function CartSidebar() {
     totalItems,
     totalPrice,
   } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   function handleContinueShopping() {
     closeCart();
     navigate("/shop");
+  }
+
+  function handleCheckout() {
+    closeCart();
+    if (!user) {
+      navigate("/register", {
+        state: { from: "/checkout", checkout: true },
+      });
+      return;
+    }
+    navigate("/checkout");
   }
   useEffect(() => {
     if (isOpen) {
@@ -80,7 +94,7 @@ function CartSidebar() {
             <>
               <ul className="cart-items">
                 {items.map((item) => (
-                  <li key={item.id} className="cart-item">
+                  <li key={item.lineId || item.id} className="cart-item">
                     <div className="cart-item-image">
                       {item.image ? (
                         <img src={item.image} alt={item.name} />
@@ -92,15 +106,20 @@ function CartSidebar() {
                     </div>
                     <div className="cart-item-details">
                       <h4>{item.name}</h4>
+                      {(item.selectedSize || item.selectedColor) && (
+                        <p className="cart-item-meta">
+                          {[item.selectedColor, item.selectedSize].filter(Boolean).join(" / ")}
+                        </p>
+                      )}
                       <p className="cart-item-price">
-                        ${item.price.toFixed(2)}
+                        {formatPrice(item.price)}
                       </p>
                       <div className="cart-item-actions">
                         <div className="quantity-control">
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.id, item.quantity - 1)
+                              updateQuantity(item.lineId || item.id, item.quantity - 1)
                             }
                             aria-label="Decrease quantity"
                             disabled={item.quantity <= 1}
@@ -111,7 +130,7 @@ function CartSidebar() {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(item.id, item.quantity + 1)
+                              updateQuantity(item.lineId || item.id, item.quantity + 1)
                             }
                             aria-label="Increase quantity"
                           >
@@ -121,7 +140,7 @@ function CartSidebar() {
                         <button
                           type="button"
                           className="remove-btn"
-                          onClick={() => removeFromCart(item.id)}
+                          onClick={() => removeFromCart(item.lineId || item.id)}
                           aria-label={`Remove ${item.name}`}
                         >
                           <Trash2 size={16} />
@@ -136,10 +155,10 @@ function CartSidebar() {
                 <div className="cart-total">
                   <span>Total</span>
                   <span className="cart-total-price">
-                    ${totalPrice.toFixed(2)}
+                    {formatPrice(totalPrice)}
                   </span>
                 </div>
-                <button type="button" className="checkout-btn">
+                <button type="button" className="checkout-btn" onClick={handleCheckout}>
                   Checkout
                 </button>
                 <button

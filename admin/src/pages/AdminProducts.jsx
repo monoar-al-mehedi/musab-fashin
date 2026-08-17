@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import { adminApi } from "../api/adminApi";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/AdminProducts.css";
 
 function AdminProducts() {
@@ -113,7 +114,7 @@ function AdminProducts() {
                     </div>
                   </td>
                   <td>{product.type || "—"}</td>
-                  <td>${product.price.toFixed(2)}</td>
+                  <td>{formatPrice(product.price)}</td>
                   <td>
                     <span className={`admin-badge ${product.inStock ? "in-stock" : "out-stock"}`}>
                       {product.inStock ? "In Stock" : "Out of Stock"}

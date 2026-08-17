@@ -4,6 +4,7 @@ import { SlidersHorizontal } from "lucide-react";
 import ShopFilters from "../components/ShopFilters";
 import ProductCard from "../components/ProductCard";
 import { MIN_PRICE, MAX_PRICE } from "../constants/shopFilters";
+import { fetchProducts } from "../utils/api";
 import "../styles/pages/Shop.css";
 
 const defaultFilters = {
@@ -47,8 +48,8 @@ function filterProducts(products, filters) {
     if (filters.search) {
       const q = filters.search.toLowerCase();
       if (
-        !product.name.toLowerCase().includes(q) &&
-        !product.type.toLowerCase().includes(q)
+        !product.name?.toLowerCase().includes(q) &&
+        !product.type?.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -72,14 +73,14 @@ function filterProducts(products, filters) {
 
     if (
       filters.sizes.length > 0 &&
-      !product.sizes.some((s) => filters.sizes.includes(s))
+      !(product.sizes || []).some((s) => filters.sizes.includes(s))
     ) {
       return false;
     }
 
     if (
       filters.colors.length > 0 &&
-      !product.colors.some((c) => filters.colors.includes(c))
+      !(product.colors || []).some((c) => filters.colors.includes(c))
     ) {
       return false;
     }
@@ -101,14 +102,7 @@ function Shop() {
   }, [category]);
 
   useEffect(() => {
-    fetch("/api/products")
-      .then((res) => res.json())
-      .then((products) =>
-        products.map((product) => ({
-          ...product,
-          id: product.id || product._id,
-        })),
-      )
+    fetchProducts()
       .then(setProducts)
       .catch(() => setProducts([]))
       .finally(() => setLoading(false));

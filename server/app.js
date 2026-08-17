@@ -12,14 +12,14 @@ import userRoutes from "./routes/users.js";
 import authRoutes from "./routes/auth.js";
 import bannerRoutes from "./routes/banners.js";
 import homeSliderRoutes from "./routes/homeSliders.js";
+import orderRoutes from "./routes/orders.js";
 import { seedBannersIfMissing } from "./utils/bannerStorage.js";
 import { seedHomeSlidersIfMissing } from "./utils/homeSliderStorage.js";
 import Product from "./models/Product.js";
 import User from "./models/User.js";
 
-dotenv.config();
-
 const __dirname = dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: join(__dirname, ".env") });
 const productsDataPath = join(__dirname, "./data/products.json");
 
 function loadProductSeedData() {
@@ -113,5 +113,6 @@ app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/banners", bannerRoutes);
 app.use("/api/home-sliders", homeSliderRoutes);
+app.use("/api/orders", orderRoutes);
 
 export default app;

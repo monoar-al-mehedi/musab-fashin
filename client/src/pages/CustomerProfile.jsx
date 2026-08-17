@@ -1,139 +1,71 @@
 import { useState, useEffect } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { customerAuthApi } from "../utils/customerAuth";
+import { formatPrice } from "../utils/formatPrice";
 import "../styles/pages/CustomerProfile.css";
 
-const orders = [
-  {
-    id: "MSB-2101",
-    date: "June 12, 2026",
-    total: "$249.00",
-    status: "Delivered",
-    items: 3,
-  },
-  {
-    id: "MSB-2047",
-    date: "May 29, 2026",
-    total: "$132.50",
-    status: "Processing",
-    items: 2,
-  },
-  {
-    id: "MSB-1998",
-    date: "April 18, 2026",
-    total: "$85.90",
-    status: "Shipped",
-    items: 1,
-  },
-];
+const DEFAULT_AVATAR =
+  "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&q=80";
+
+function formatMemberSince(value) {
+  if (!value) return "New member";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}
 
 function CustomerProfile() {
-  const [user, setUser] = useState({
-    id: "replace-with-user-id",
-    name: "Aisha Ahmed",
-    email: "aisha.ahmed@example.com",
-    avatar:
-      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&q=80",
-    phone: "+1 (555) 321-8901",
-    address: "221B Style Street, Fashion City, CA 90210",
-    memberSince: "March 2023",
-  });
+  const { user, loading, updateProfile, logout } = useAuth();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    name: user.name,
-    email: user.email,
-    avatar: user.avatar,
-    phone: user.phone,
-    address: user.address,
+    name: "",
+    email: "",
+    avatar: "",
+    phone: "",
+    address: "",
   });
   const [isEditing, setIsEditing] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [loading, setLoading] = useState(true);
-  const userIdKey = "musab-fashion-user-id";
+  const [saving, setSaving] = useState(false);
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
 
   useEffect(() => {
-    async function initProfile() {
-      const storedId = localStorage.getItem(userIdKey);
-      const defaultUser = {
-        name: "Aisha Ahmed",
-        email: "aisha.ahmed@example.com",
-        avatar:
-          "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=240&q=80",
-        phone: "+1 (555) 321-8901",
-        address: "221B Style Street, Fashion City, CA 90210",
-        password: "password123",
-      };
+    if (!user) return;
+    setFormData({
+      name: user.name || "",
+      email: user.email || "",
+      avatar: user.avatar || "",
+      phone: user.phone || "",
+      address: user.address || "",
+    });
+  }, [user]);
 
-      if (storedId) {
-        try {
-          const res = await fetch(`/api/users/${storedId}`);
-          if (res.ok) {
-            const data = await res.json();
-            setUser((prev) => ({ ...prev, ...data }));
-            setFormData({
-              name: data.name,
-              email: data.email,
-              avatar: data.avatar || data.avatar,
-              phone: data.phone || "",
-              address: data.address || "",
-            });
-            setLoading(false);
-            return;
-          }
-        } catch (err) {
-          console.warn("Unable to load saved profile", err);
-        }
-      }
+  useEffect(() => {
+    if (!user) return;
+    setOrdersLoading(true);
+    customerAuthApi
+      .getMyOrders()
+      .then(setOrders)
+      .catch(() => setOrders([]))
+      .finally(() => setOrdersLoading(false));
+  }, [user]);
 
-      try {
-        const res = await fetch("/api/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(defaultUser),
-        });
+  if (loading) {
+    return (
+      <section className="customer-profile-page">
+        <p>Loading account...</p>
+      </section>
+    );
+  }
 
-        if (res.ok) {
-          const result = await res.json();
-          const created = result.user;
-          localStorage.setItem(userIdKey, created.id);
-          setUser((prev) => ({ ...prev, ...created }));
-          setFormData({
-            name: created.name,
-            email: created.email,
-            avatar: created.avatar,
-            phone: created.phone || "",
-            address: created.address || "",
-          });
-          setLoading(false);
-          return;
-        }
+  if (!user) {
+    return <Navigate to="/login" state={{ from: "/profile" }} replace />;
+  }
 
-        if (res.status === 409) {
-          const usersRes = await fetch("/api/users");
-          if (usersRes.ok) {
-            const users = await usersRes.json();
-            const existing = users.find((u) => u.email === defaultUser.email);
-            if (existing) {
-              const id = existing._id || existing.id;
-              localStorage.setItem(userIdKey, id);
-              setUser((prev) => ({ ...prev, ...existing }));
-              setFormData({
-                name: existing.name,
-                email: existing.email,
-                avatar: existing.avatar || defaultUser.avatar,
-                phone: existing.phone || "",
-                address: existing.address || "",
-              });
-            }
-          }
-        }
-      } catch (err) {
-        console.error("Profile initialization failed", err);
-      }
-
-      setLoading(false);
-    }
-
-    initProfile();
-  }, []);
+  const avatarSrc = (isEditing ? formData.avatar : user.avatar) || DEFAULT_AVATAR;
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -155,68 +87,31 @@ function CustomerProfile() {
     event.preventDefault();
     setStatusMessage("");
     setErrorMessage("");
-
-    if (!user.id || user.id === "replace-with-user-id") {
-      const createData = {
-        ...formData,
-        password: "password123",
-      };
-
-      try {
-        const createResponse = await fetch("/api/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(createData),
-        });
-
-        if (!createResponse.ok) {
-          const data = await createResponse.json();
-          throw new Error(data.error || "Unable to save profile");
-        }
-
-        const createdResult = await createResponse.json();
-        const createdUser = createdResult.user;
-        localStorage.setItem(userIdKey, createdUser.id);
-        setUser((prev) => ({ ...prev, ...createdUser }));
-        setIsEditing(false);
-        setStatusMessage("Profile saved and synced to backend.");
-        return;
-      } catch (error) {
-        setErrorMessage(error.message || "Failed to save profile.");
-        return;
-      }
-    }
+    setSaving(true);
 
     try {
-      const response = await fetch(`/api/users/${user.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await updateProfile({
+        name: formData.name,
+        phone: formData.phone,
+        address: formData.address,
+        avatar: formData.avatar,
       });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || "Unable to update profile");
-      }
-
-      const updatedUser = await response.json();
-      setUser((prev) => ({ ...prev, ...updatedUser }));
       setIsEditing(false);
       setStatusMessage("Profile updated successfully.");
     } catch (error) {
       setErrorMessage(error.message || "Failed to save profile.");
+    } finally {
+      setSaving(false);
     }
   }
 
   function startEditing() {
     setFormData({
-      name: user.name,
-      email: user.email,
-      avatar: user.avatar,
-      phone: user.phone,
-      address: user.address,
+      name: user.name || "",
+      email: user.email || "",
+      avatar: user.avatar || "",
+      phone: user.phone || "",
+      address: user.address || "",
     });
     setStatusMessage("");
     setErrorMessage("");
@@ -225,14 +120,19 @@ function CustomerProfile() {
 
   function cancelEditing() {
     setFormData({
-      name: user.name,
-      email: user.email,
-      avatar: user.avatar,
-      phone: user.phone,
-      address: user.address,
+      name: user.name || "",
+      email: user.email || "",
+      avatar: user.avatar || "",
+      phone: user.phone || "",
+      address: user.address || "",
     });
     setIsEditing(false);
     setErrorMessage("");
+  }
+
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
   }
 
   return (
@@ -240,11 +140,7 @@ function CustomerProfile() {
       <div className="profile-grid">
         <aside className="profile-card">
           <div className="profile-header">
-            <img
-              src={isEditing ? formData.avatar || user.avatar : user.avatar}
-              alt="Profile avatar"
-              className="profile-avatar"
-            />
+            <img src={avatarSrc} alt="Profile avatar" className="profile-avatar" />
             <h1>{user.name}</h1>
             <p>
               Manage your account details, shipping information, and order
@@ -255,7 +151,7 @@ function CustomerProfile() {
           <div className="profile-meta">
             <div className="profile-meta-item">
               <span>Member Since</span>
-              <p>{user.memberSince}</p>
+              <p>{formatMemberSince(user.memberSince || user.createdAt)}</p>
             </div>
             <div className="profile-meta-item">
               <span>Email</span>
@@ -263,11 +159,11 @@ function CustomerProfile() {
             </div>
             <div className="profile-meta-item">
               <span>Phone</span>
-              <p>{user.phone}</p>
+              <p>{user.phone || "Not added"}</p>
             </div>
             <div className="profile-meta-item">
               <span>Address</span>
-              <p>{user.address}</p>
+              <p>{user.address || "Not added"}</p>
             </div>
           </div>
         </aside>
@@ -314,8 +210,7 @@ function CustomerProfile() {
                   name="email"
                   type="email"
                   value={formData.email}
-                  onChange={handleChange}
-                  required
+                  disabled
                 />
               </div>
               <div className="profile-field">
@@ -326,7 +221,6 @@ function CustomerProfile() {
                   type="tel"
                   value={formData.phone}
                   onChange={handleChange}
-                  required
                 />
               </div>
               <div className="profile-field">
@@ -337,13 +231,12 @@ function CustomerProfile() {
                   type="text"
                   value={formData.address}
                   onChange={handleChange}
-                  required
                 />
               </div>
 
               <div className="profile-actions">
-                <button type="submit" className="action-button">
-                  Save Changes
+                <button type="submit" className="action-button" disabled={saving}>
+                  {saving ? "Saving..." : "Save Changes"}
                 </button>
                 <button
                   type="button"
@@ -366,12 +259,16 @@ function CustomerProfile() {
                   <p>{user.email}</p>
                 </div>
                 <div className="account-detail">
+                  <span>Username</span>
+                  <p>{user.username || "—"}</p>
+                </div>
+                <div className="account-detail">
                   <span>Phone Number</span>
-                  <p>{user.phone}</p>
+                  <p>{user.phone || "Not added"}</p>
                 </div>
                 <div className="account-detail">
                   <span>Shipping Address</span>
-                  <p>{user.address}</p>
+                  <p>{user.address || "Not added"}</p>
                 </div>
               </div>
 
@@ -383,8 +280,12 @@ function CustomerProfile() {
                 >
                   Edit Profile
                 </button>
-                <button type="button" className="action-button">
-                  Change Password
+                <button
+                  type="button"
+                  className="action-button secondary"
+                  onClick={handleLogout}
+                >
+                  Logout
                 </button>
               </div>
             </>
@@ -393,22 +294,37 @@ function CustomerProfile() {
 
         <section className="orders-card">
           <h2>Recent Orders</h2>
-          <div className="order-list">
-            {orders.map((order) => (
-              <article key={order.id} className="order-item">
-                <div className="order-item-header">
-                  <strong>{order.id}</strong>
-                  <span className="order-status">{order.status}</span>
-                </div>
-                <div className="order-item-meta">
-                  <p>{order.date}</p>
-                  <p>
-                    {order.items} items • {order.total}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          {ordersLoading ? (
+            <p className="order-empty">Loading orders...</p>
+          ) : orders.length === 0 ? (
+            <p className="order-empty">No orders yet. Your placed orders will show here.</p>
+          ) : (
+            <div className="order-list">
+              {orders.map((order) => (
+                <article key={order.id} className="order-item">
+                  <div className="order-item-header">
+                    <strong>{order.orderNumber}</strong>
+                    <span className={`order-status status-${order.status}`}>
+                      {order.status}
+                    </span>
+                  </div>
+                  <div className="order-item-meta">
+                    <p>
+                      {new Date(order.createdAt).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                    <p>
+                      {order.items?.length || 0} items • {formatPrice(order.total)}
+                    </p>
+                    <p>{order.shipping?.address}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </section>

@@ -3,6 +3,8 @@
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid #ece8e3;
+  min-width: 0;
+  width: 100%;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -13,22 +15,56 @@
 
 .product-card-image-wrap {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  background: #f8f6f2;
+  background: #ffffff;
 }
 
-.product-card-image-wrap img {
+.product-card-slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  height: 100%;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card-slides img {
+  flex: 0 0 100%;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  padding: 0.35rem;
-  transition: transform 0.4s ease;
+  display: block;
 }
 
-.product-card:hover .product-card-image-wrap img {
-  transform: scale(1.02);
+.product-card-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transform: translateX(-50%);
+}
+
+.product-card-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(26, 20, 16, 0.22);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.product-card-dots span.is-active {
+  width: 16px;
+  background: #8b5e3c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card-slides {
+    transition: none;
+  }
 }
 
 .out-of-stock-badge {
@@ -62,9 +98,10 @@
 }
 
 .product-card-price {
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #8b5e3c;
+  padding-right: 2.5rem;
 }
 
 .product-add-btn {

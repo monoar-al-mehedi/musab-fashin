@@ -225,6 +225,11 @@
   font-size: 0.95rem;
 }
 
+.order-empty {
+  margin-top: 1rem;
+  color: #7a6a5c;
+}
+
 .order-status {
   display: inline-flex;
   align-items: center;
@@ -238,6 +243,12 @@
   letter-spacing: 0.06em;
   font-size: 0.78rem;
 }
+
+.status-pending { background: rgba(180, 120, 40, 0.14); color: #9a6416; }
+.status-confirmed { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+.status-shipped { background: rgba(8, 145, 178, 0.12); color: #0e7490; }
+.status-delivered { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+.status-cancelled { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
 
 .account-actions {
   margin-top: 1.75rem;
@@ -267,6 +278,10 @@
 @media (max-width: 1000px) {
   .profile-grid {
     grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    position: static;
   }
 
   .orders-card {

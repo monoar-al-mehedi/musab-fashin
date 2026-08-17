@@ -2,45 +2,81 @@
   "bannerImage": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80",
   "bannerAlt": "Musab Fashion collection",
   "video": {
-    "src": "https://videos.pexels.com/women-in-suits-standing-on-grass-under-clear-sky-10548174/.mp4",
-    "poster": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
-    "alt": "Model ramp walk"
+    "src": "/uploads/videos/runway-1786940493089.mp4",
+    "poster": "/uploads/videos/runway-poster.jpg",
+    "alt": "Home banner video"
   },
   "hotspots": [
     {
-      "id": "hotspot-1",
-      "x": 28,
-      "y": 38,
+      "id": "hotspot-abaya",
+      "x": 23,
+      "y": 46,
+      "productId": "6a5b1e2ae979ebaf8233f9fb",
       "product": {
-        "id": 1,
-        "name": "Silk Evening Gown",
-        "price": 249.99,
-        "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400&q=80",
-        "details": "Elegant floor-length silk gown with a subtle sheen. Perfect for formal events and evening occasions."
+        "id": "6a5b1e2ae979ebaf8233f9fb",
+        "name": "Classic Black Abaya",
+        "price": 11500,
+        "details": "Flowing abaya with modest elegance and comfort."
       }
     },
     {
-      "id": "hotspot-2",
-      "x": 52,
-      "y": 55,
+      "id": "hotspot-frock",
+      "x": 43,
+      "y": 58,
+      "productId": "6a5b1e2ae979ebaf8233fa05",
       "product": {
-        "id": 2,
-        "name": "Classic Leather Handbag",
-        "price": 189.0,
-        "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80",
-        "details": "Premium leather handbag with gold-tone hardware. Spacious interior with multiple compartments."
+        "id": "6a5b1e2ae979ebaf8233fa05",
+        "name": "Girls Floral Frock",
+        "price": 500,
+        "details": "Pretty floral frock for girls with soft fabric."
       }
     },
     {
-      "id": "hotspot-3",
-      "x": 68,
-      "y": 32,
+      "id": "hotspot-shirt",
+      "x": 61,
+      "y": 50,
+      "productId": "6a8154368eee5448ab3957e8",
       "product": {
-        "id": 3,
-        "name": "Designer Sunglasses",
-        "price": 129.5,
-        "image": "https://images.unsplash.com/photo-1572635196233-14bfa7872543?w=400&q=80",
-        "details": "UV-protected lenses with a timeless frame design. Lightweight and comfortable for all-day wear."
+        "id": "6a8154368eee5448ab3957e8",
+        "name": "Brown Shirt",
+        "price": 850,
+        "details": "Smart brown shirt for boys, made for everyday comfort."
+      }
+    },
+    {
+      "id": "hotspot-sherwani",
+      "x": 79,
+      "y": 40,
+      "productId": "6a5b210d2dde19328b6524db",
+      "product": {
+        "id": "6a5b210d2dde19328b6524db",
+        "name": "Luxury Sherwani",
+        "price": 7999,
+        "details": "Light beige embroidered sherwani for weddings and festive occasions."
+      }
+    },
+    {
+      "id": "hotspot-bag",
+      "x": 7,
+      "y": 60,
+      "productId": "6a5b1e2ae979ebaf8233fa13",
+      "product": {
+        "id": "6a5b1e2ae979ebaf8233fa13",
+        "name": "Leather Tote Bag",
+        "price": 1500,
+        "details": "Spacious leather tote for daily essentials."
+      }
+    },
+    {
+      "id": "hotspot-watch",
+      "x": 88,
+      "y": 90,
+      "productId": "6a81515c8eee5448ab3957a4",
+      "product": {
+        "id": "6a81515c8eee5448ab3957a4",
+        "name": "Luxury Ladies Watch",
+        "price": 1550,
+        "details": "Elegant ladies watch with a refined strap, made for everyday luxury."
       }
     }
   ]

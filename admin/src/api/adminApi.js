@@ -15,28 +15,34 @@ export function clearAdminToken() {
 async function adminFetch(url, options = {}) {
   const token = getAdminToken();
   const headers = {
-    "Content-Type": "application/json",
     ...options.headers,
   };
+
+  if (!(options.body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
 
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
 
+  const timeoutMs = options.timeoutMs || 55000;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 55000);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  const { timeoutMs: _timeoutMs, ...fetchOptions } = options;
 
   let response;
   try {
     response = await fetch(url, {
-      ...options,
+      ...fetchOptions,
       headers,
       signal: controller.signal,
     });
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error(
-        "Request timed out. Try smaller images (under 1 MB each) and save again.",
+        "Request timed out. Try a smaller video (under 40 MB) and save again.",
       );
     }
     throw error;
@@ -49,7 +55,7 @@ async function adminFetch(url, options = {}) {
   if (!response.ok) {
     if (response.status === 413) {
       throw new Error(
-        "Images are too large for upload. Use smaller photos or fewer gallery images.",
+        "File is too large for upload. Use a smaller video or image.",
       );
     }
     throw new Error(data.error || `Request failed (${response.status})`);
@@ -67,7 +73,7 @@ export const adminApi = {
   },
 
   getMe() {
-    return adminFetch("/api/auth/me");
+    return adminFetch("/api/auth/admin/me");
   },
 
   getProducts() {
@@ -137,6 +143,35 @@ export const adminApi = {
   deleteHomeSliderImage(collectionKey, itemKey) {
     return adminFetch(`/api/home-sliders/${collectionKey}/${itemKey}`, {
       method: "DELETE",
+    });
+  },
+
+  getHomeVideo() {
+    return adminFetch("/api/home/banner/video");
+  },
+
+  updateHomeVideo(formData) {
+    return adminFetch("/api/home/banner/video", {
+      method: "PUT",
+      body: formData,
+      timeoutMs: 120000,
+    });
+  },
+
+  deleteHomeVideo() {
+    return adminFetch("/api/home/banner/video", {
+      method: "DELETE",
+    });
+  },
+
+  getOrders() {
+    return adminFetch("/api/orders");
+  },
+
+  updateOrderStatus(id, status) {
+    return adminFetch(`/api/orders/${id}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
     });
   },
 };

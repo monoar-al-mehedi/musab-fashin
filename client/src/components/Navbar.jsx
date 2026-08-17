@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { User, ShoppingBag, MoreVertical } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import CollectionMegaMenu from "./CollectionMegaMenu";
 import { NAV_COLLECTIONS } from "../constants/collections";
 import "../styles/components/Navbar.css";
@@ -12,6 +13,7 @@ function Navbar() {
   const [mobileExpanded, setMobileExpanded] = useState({});
   const location = useLocation();
   const { openCart, totalItems } = useCart();
+  const { user } = useAuth();
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -80,7 +82,11 @@ function Navbar() {
         </nav>
 
         <div className="navbar-right">
-          <Link to="/login" className="navbar-icon-btn" aria-label="User account">
+          <Link
+            to={user ? "/profile" : "/login"}
+            className="navbar-icon-btn"
+            aria-label={user ? "Your account" : "Login"}
+          >
             <User size={22} strokeWidth={1.5} />
           </Link>
           <button
@@ -100,6 +106,15 @@ function Navbar() {
           <div className="mobile-overlay" onClick={closeMobile} aria-hidden="true" />
           <nav className="mobile-menu" aria-label="Mobile navigation">
             <ul className="mobile-nav-links">
+              <li>
+                <Link
+                  to="/"
+                  className={location.pathname === "/" ? "mobile-nav-link active" : "mobile-nav-link"}
+                  onClick={closeMobile}
+                >
+                  Home
+                </Link>
+              </li>
               {NAV_COLLECTIONS.map((collection) => (
                 <li key={collection.key} className="mobile-collection-group">
                   <button
@@ -135,6 +150,24 @@ function Navbar() {
                   )}
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/shop"
+                  className={location.pathname === "/shop" ? "mobile-nav-link active" : "mobile-nav-link"}
+                  onClick={closeMobile}
+                >
+                  Shop All
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className={location.pathname === "/contact" ? "mobile-nav-link active" : "mobile-nav-link"}
+                  onClick={closeMobile}
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
           </nav>
         </>

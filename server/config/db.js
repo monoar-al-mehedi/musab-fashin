@@ -1,7 +1,14 @@
+import dns from "dns";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import { dirname, join } from "path";
+import { fileURLToPath } from "url";
 
-dotenv.config();
+dotenv.config({ path: join(dirname(fileURLToPath(import.meta.url)), "../.env") });
+
+if (process.env.MONGODB_URI?.includes("mongodb+srv://")) {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 
 const mongoURI =
   process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/musab-fashion";
