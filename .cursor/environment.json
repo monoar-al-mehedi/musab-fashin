@@ -1,0 +1,31 @@
+{
+  "name": "Musab Fashion (MERN)",
+  "user": "ubuntu",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "server",
+      "command": "npm run dev:server",
+      "description": "Express API + MongoDB models on http://localhost:5000"
+    },
+    {
+      "name": "client",
+      "command": "npm run dev:client",
+      "description": "Customer storefront (Vite/React) on http://localhost:5173"
+    },
+    {
+      "name": "admin",
+      "command": "npm run dev:admin",
+      "description": "Admin dashboard (Vite/React) on http://localhost:5174"
+    }
+  ],
+  "ports": [
+    { "name": "api", "port": 5000 },
+    { "name": "client", "port": 5173 },
+    { "name": "admin", "port": 5174 }
+  ]
+}
